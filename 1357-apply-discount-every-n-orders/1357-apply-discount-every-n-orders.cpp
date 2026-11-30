@@ -1,7 +1,6 @@
 class Cashier {
 public:
-        vector<int> a;
-        vector<int> b;
+        unordered_map<int, int> a;
         int n;
         int m = 0;
         int d;
@@ -9,19 +8,14 @@ public:
         this-> n = n;
         d = discount;
         for(int i = 0 ; i< products.size(); i ++) {
-            a.push_back(products[i]);
-            b.push_back(prices[i]);
+            a[products[i]] = prices[i];
         }
     }
     
     double getBill(vector<int> product, vector<int> amount) {
         double ans = 0;
         for(int i = 0 ; i < product.size() ; i ++) {
-            auto it = find(a.begin(), a.end(), product[i]);
-
-            int ind = distance(a.begin(), it);
-
-            ans += (amount[i] * b[ind]);
+            ans += (amount[i] * a[product[i]]);
         }
         m ++;
 
