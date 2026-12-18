@@ -8,13 +8,11 @@ public:
         while(i < arr.size() - 2) {
             int inc = 0;
             int dec = 0;
-            int wrong = 0;
             for(j = i + 1 ; j < arr.size() ; j ++) {
                 if(arr[j] > arr[j - 1] && inc == 0) {
                     inc = 1;
                 }
                 else if(arr[j] < arr[j - 1] && inc == 0) {
-                    wrong = 1;
                     break;
                 }
 
@@ -29,7 +27,7 @@ public:
 
             }
 
-            if(inc == 1 && dec == 1 && wrong == 0) {
+            if(inc == 1 && dec == 1) {
                 ans = max(ans, j - i);
             }
 
@@ -39,7 +37,6 @@ public:
 
             inc = 0;
             dec = 0;
-            wrong = 0;
 
         }
 
