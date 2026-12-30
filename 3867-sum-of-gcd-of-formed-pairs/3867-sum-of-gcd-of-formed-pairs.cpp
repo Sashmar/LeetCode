@@ -17,17 +17,17 @@ public:
         }
 
         sort(prefixGcd.begin(), prefixGcd.end());
-
+        int l = 0;
+        int r = prefixGcd.size() - 1;
         if(prefixGcd.size() % 2 == 0) {
-            while(prefixGcd.size() != 0) {
-                int n = prefixGcd.size();
-                int f = prefixGcd[0];
-                int l = prefixGcd[prefixGcd.size() - 1];
+            while(l < r) {
+                int f = prefixGcd[l];
+                int b = prefixGcd[r];
 
-                sum += gcd(f, l);
+                sum += gcd(f, b);
 
-                prefixGcd.erase(prefixGcd.begin());
-                prefixGcd.erase(prefixGcd.begin() + n - 1);
+                l ++;
+                r --;
             }
 
             return sum;
@@ -35,15 +35,14 @@ public:
 
 
         else {
-            while(prefixGcd.size() > 1) {
-                int n = prefixGcd.size();
-                int f = prefixGcd[0];
-                int l = prefixGcd[prefixGcd.size() - 1];
+            while(l != r) {
+                int f = prefixGcd[l];
+                int b = prefixGcd[r];
 
-                sum += gcd(f, l);
+                sum += gcd(f, b);
 
-                prefixGcd.erase(prefixGcd.begin());
-                prefixGcd.erase(prefixGcd.begin() + n - 1);
+                l ++;
+                r --;
             }
 
             return sum;
