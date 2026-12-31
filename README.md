@@ -1047,4 +1047,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [3115-maximum-prime-difference](https://github.com/Sashmar/LeetCode/tree/master/3115-maximum-prime-difference) |
+## Graph Theory
+|  |
+| ------- |
+| [1791-find-center-of-star-graph](https://github.com/Sashmar/LeetCode/tree/master/1791-find-center-of-star-graph) |
 <!---LeetCode Topics End-->
